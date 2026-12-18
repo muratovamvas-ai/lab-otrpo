@@ -52,9 +52,9 @@ class MessierObjectRequest extends FormRequest
                 $this->wordCount(MessierObject::DETAILS_MIN_WORDS, MessierObject::DETAILS_MAX_WORDS, 'Подробное описание'),
             ],
             'catalogued_at' => ['nullable', 'date', 'before_or_equal:today'],
-            // при создании картинка обязательна, при редактировании — по желанию
+            // при создании через сайт картинка обязательна, при редактировании и в API — по желанию
             'image' => [
-                $this->isMethod('post') ? 'required' : 'nullable',
+                $this->isMethod('post') && ! $this->is('api/*') ? 'required' : 'nullable',
                 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120',
             ],
         ];

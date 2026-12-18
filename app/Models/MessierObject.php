@@ -118,7 +118,7 @@ class MessierObject extends Model
         return $this->hasMany(Comment::class);
     }
 
-    // ---------- Мутаторы / аксессоры (Attribute) ----------
+    // ---------- Attribute ----------
 
     /** Обозначение всегда хранится заглавными без пробелов: " m 10 " -> "M10". */
     protected function name(): Attribute
