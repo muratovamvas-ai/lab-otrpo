@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title', 'Каталог Мессье') — Муратова, Лабораторная 5</title>
+  <title>@yield('title', 'Каталог Мессье') — Муратова, Лабораторная 6</title>
 
   {{-- Собранные Laravel Mix файлы (public/css, public/js). ?v= сбрасывает кеш браузера после пересборки --}}
   @php
@@ -47,12 +47,12 @@
             </li>
           </ul>
           <div class="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
-            <span class="text-light small">
+            <a href="{{ route('profile') }}" class="text-light small text-decoration-none" title="Профиль и токены API">
               <i class="fa-solid fa-user"></i> {{ auth()->user()->username }}
               @if (auth()->user()->isAdmin())
                 <span class="badge text-bg-warning">админ</span>
               @endif
-            </span>
+            </a>
             <a href="{{ route('objects.create') }}" class="btn btn-outline-light">
               <i class="fa-solid fa-plus"></i> Добавить
             </a>
@@ -88,7 +88,7 @@
     @yield('content')
 
     <footer class="footer text-center mt-4 pt-3">
-      <p class="mb-0">Муратова — Лабораторная работа №5</p>
+      <p class="mb-0">Муратова — Лабораторная работа №6</p>
     </footer>
   </div>
 

@@ -9,11 +9,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\Contracts\OAuthenticatable;
+use Laravel\Passport\HasApiTokens;
 
-class User extends Authenticatable
+class User extends Authenticatable implements OAuthenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable; // HasApiTokens: токены Laravel Passport
 
     /**
      * Поля, доступные для массового заполнения.
@@ -33,6 +35,9 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    /** Кэш id друзей на время одного запроса (чтобы не делать запрос для каждой записи в API). */
+    protected ?array $friendIdsCache = null;
 
     protected static function booted(): void
     {
@@ -101,6 +106,12 @@ class User extends Authenticatable
     public function isFriendWith(User $user): bool
     {
         return $this->friends()->where('users.id', $user->id)->exists();
+    }
+
+    /** id всех друзей пользователя (запрос выполняется один раз). */
+    public function friendIds(): array
+    {
+        return $this->friendIdsCache ??= $this->friends()->pluck('users.id')->all();
     }
 
     public function isAdmin(): bool

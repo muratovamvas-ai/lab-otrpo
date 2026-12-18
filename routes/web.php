@@ -4,6 +4,7 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\MessierObjectController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,11 @@ Route::redirect('/', '/objects');
 
 // Всё приложение доступно только после входа
 Route::middleware('auth')->group(function () {
+
+    // Профиль: токены OAuth2 (Laravel Passport) для работы с REST API
+    Route::get('profile', [ProfileController::class, 'show'])->name('profile');
+    Route::post('profile/tokens', [ProfileController::class, 'storeToken'])->name('profile.tokens.store');
+    Route::delete('profile/tokens/{token}', [ProfileController::class, 'destroyToken'])->name('profile.tokens.destroy');
 
     // Список пользователей и объекты конкретного пользователя (по username)
     Route::get('users', [UserController::class, 'index'])->name('users.index');
