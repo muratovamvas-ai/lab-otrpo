@@ -36,7 +36,7 @@ class AppServiceProvider extends ServiceProvider
             return $user->isAdmin();
         });
 
-        // Удалить без возврата - только администратор
+        // Удалить без возврата — только администратор
         Gate::define('force-delete-object', function (User $user, ?MessierObject $object = null) {
             return $user->isAdmin();
         });
@@ -46,7 +46,12 @@ class AppServiceProvider extends ServiceProvider
             return $user->isAdmin() || (int) $comment->user_id === (int) $user->id;
         });
 
-        // Видеть удалённые объекты - только администратор
+        // Изменить комментарий (через API) может его автор или администратор
+        Gate::define('update-comment', function (User $user, Comment $comment) {
+            return $user->isAdmin() || (int) $comment->user_id === (int) $user->id;
+        });
+
+        // Видеть удалённые объекты — только администратор
         Gate::define('view-trashed', function (User $user) {
             return $user->isAdmin();
         });
